@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Microservices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: hidden; /* Added to prevent vertical scrolling */
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3em;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.1),
+                0 8px 32px rgba(31, 38, 135, 0.37);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #5a2e9d, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5em;
+            letter-spacing: -0.02em;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(90, 46, 157, 0.3);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(90, 46, 157, 0.5);
+            }
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 2em;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-list li {
+            margin-bottom: 0;
+        }
+
+        .service-link {
+            text-decoration: none;
+            background: linear-gradient(135deg, #5a2e9d, #764ba2);
+            color: #fff;
+            padding: 1em 2em;
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .service-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-link:hover::before {
+            left: 100%;
+        }
+
+        .service-link:hover {
+            background: linear-gradient(135deg, #432172, #5a2e9d);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 10px 25px rgba(90, 46, 157, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .service-link:active {
+            transform: translateY(0);
+        }
+
+        /* Icons for services */
+        .service-link::after {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-left: 8px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>') no-repeat center;
+            background-size: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .service-link:hover::after {
+            transform: translateX(4px);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 1.8em;
+                max-width: 90%;
+                max-height: 85vh;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            p {
+                font-size: 0.95rem;
+                margin-bottom: 1.2em;
+            }
+
+            .service-list {
+                margin-top: 1.2em;
+                gap: 0.7rem;
+            }
+
+            .service-link {
+                padding: 0.75em 1.5em;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5em;
+                max-height: 80vh;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .service-list {
+                gap: 0.6rem;
+            }
+        }
+
+        /* Subtle animations for list items */
+        .service-list li {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .service-list li:nth-child(1) { animation-delay: 0.2s; }
+        .service-list li:nth-child(2) { animation-delay: 0.4s; }
+        .service-list li:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hover effect for container */
+        .container:hover {
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.15),
+                0 12px 40px rgba(31, 38, 135, 0.5);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to AI Microservices</h1>
+        <p>A collection of AI-powered tools to help you with your tasks.</p>
+        <ul class="service-list">
+            <li><a href="/summarize" class="service-link">Text Summarization</a></li>
+            <li><a href="/qa" class="service-link">Q&A Over Documents</a></li>
+            <li><a href="/learning-path" class="service-link">Dynamic Learning Path</a></li>
+        </ul>
+    </div>
+</body>
+</html>
+

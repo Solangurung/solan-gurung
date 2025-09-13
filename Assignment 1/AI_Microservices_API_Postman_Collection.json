@@ -1,0 +1,121 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "AI Microservices API",
+		"description": "A collection of requests for the AI Microservices project, including Summarization, Learning Path, and Document Q&A.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Text Summarization",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"text\": \"LangChain is an open-source framework designed to simplify the creation of applications using large language models (LLMs). It provides a standard interface for chains, lots of integrations with other tools, and end-to-end chains for common applications. The core idea of the library is that we can ‘chain’ together different components to create more advanced use cases around LLMs. Chains may consist of multiple components from several modules, including prompts, LLMs, agents, and memory.\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/summarize",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"summarize"
+					]
+				},
+				"description": "Sends a block of text to be summarized by the AI model."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Dynamic Learning Path",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"topic\": \"Quantum Computing\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/learning-path/",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"learning-path",
+						""
+					]
+				},
+				"description": "Sends a topic to the AI to generate a step-by-step learning path."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Q&A Over Documents",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						},
+						{
+							"key": "question",
+							"value": "What is LangChain?",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/qa/",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"qa",
+						""
+					]
+				},
+				"description": "Uploads a .pdf or .txt file and asks a question about its content."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+}

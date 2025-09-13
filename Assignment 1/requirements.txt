@@ -1,0 +1,11 @@
+Flask
+Flask-Cors
+langchain
+langchain-community
+langchain-core
+langchain-openai
+langchain-text-splitters
+python-dotenv
+pypdf
+faiss-cpu
+sentence-transformers
